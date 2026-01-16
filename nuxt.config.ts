@@ -80,10 +80,7 @@ export default defineNuxtConfig({
     }
   },
   nitro: {
-    preset: 'node-server',
-    prerender: {
-      crawlLinks: true,
-    },
+    preset: 'vercel'
   },
   app: {
     head: {
