@@ -1,0 +1,25 @@
+export default defineNuxtPlugin((nuxtApp) => {
+  nuxtApp.vueApp.directive('ripple', {
+    mounted(el: HTMLElement) {
+      el.style.position = 'relative';
+      el.style.overflow = 'hidden';
+
+      el.addEventListener('click', (e: MouseEvent) => {
+        const ripple = document.createElement('span');
+
+        const rect = el.getBoundingClientRect();
+        const size = Math.max(rect.width, rect.height);
+        ripple.style.width = ripple.style.height = `${size}px`;
+        ripple.style.left = `${e.clientX - rect.left - size / 2}px`;
+        ripple.style.top = `${e.clientY - rect.top - size / 2}px`;
+
+        ripple.className = 'ripple-effect';
+        el.appendChild(ripple);
+
+        setTimeout(() => {
+          ripple.remove();
+        }, 600);
+      });
+    }
+  });
+});
